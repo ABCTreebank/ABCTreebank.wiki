@@ -1,0 +1,700 @@
+:sectnums:
+:toc:
+
+== Targeted versions
+* link:https://github.com/ABCTreebank/ABCTreebank/releases/tag/v1.0.1[1.0.1]
+
+[[anchor-rulesandcats]]
+== Rules and categories
+
+The ABC Grammar used in this treebank consists of the  AB Grammar, which solely has the Function Application rules, plus Function Composition rules as well as various unary rules. 
+The list of categories and rules is as follows.
+It should be noted that categories are sometimes further distinguished by features.
+See the section of <<anchor-catfeat, Notation of Categories and Features >> for details on the features which can appear each category.
+
+=== Atomic categories
+
+[cols="1, 1, 1", options="header"]
+.The list of atomic categories
+|====
+|Name
+|Category
+|Features which can appear
+
+|Clause (Equivalent to CP)
+|CP
+|f, t, t-sbj, q, q-sbj, x
+
+|Fragment
+|FRAG
+|
+
+|Noun
+|N
+|s
+
+|Noun phrase
+|NP
+|q
+
+|Proper noun phrase
+|NPR
+|
+
+|Numeral
+|NUM
+|
+
+|Numeral phrase
+|NUMCLP
+|
+
+|Postpositional phrase
+|PP
+|s, s2, o1, o2
+
+|Pronoun
+|PRO
+|
+
+|Quantifier
+|Q
+|
+
+|Clause (equivalent to IP)
+|S
+|a, e, imp, m, nml, rel, smc, sub
+
+|Interrogative quantifier
+|WNUM
+|
+
+|Interrogative pronoun
+|WPRO
+|
+
+|====
+
+=== Complex categories
+----
+If X and Y are categories, then X/Y and  Y\X are also categories.
+----
+
+=== Major rules
+
+[cols="1, 2", options="header"]
+.The list of rules (For unary rules, only typical examples are shown.)
+|===
+|Name
+|Rule
+
+|<<anchor-fa, Function application (forward)>>
+|A/B B => A
+
+|<<anchor-fa, Function application (backward)>>
+|B B\A => A
+
+|<<anchor-fc, Function composition (forward)>>
+|A/B (B/C)/$ => (A/C)/$
+
+|<<anchor-fc, Function composition (backward)>>
+|$\(C\B) B\A => $\(C\A)
+
+|<<anchor-nnp, Noun projecting to noun phrase>>
+|N => NP
+
+|<<anchor-nppred, Noun phrase projecting to predicate>>
+|NP => PPs\S
+
+|<<anchor-nppp, Noun phrase projecting to postpositional phrase>>
+|NP => PPs; NP => PPo1; etc.
+
+|<<anchor-rel,  Relative clause projecting to nominal modifier>>
+|PPs\Srel => N/N; 
+PPo1\Srel => N/N;
+Srel => N/N; etc.
+
+|<<anchor-adv, Continuous clause (_Ren'yoo_ form)>>
+|Sa => S/S
+
+|<<anchor-adv, Noun projecting to adverb>>
+|NP => S/S; NP =>  (PPs\S)/(PPs\S); etc.
+
+|<<anchor-scr, Scrambling>>
+|PPo1\(PPs\S) => PPs\(PPo1\S); etc.
+
+|<<anchor-qx, Interrogative clause and exclamative clause>>
+|Ssub => CPq; Ssub => CPx
+|===
+
+The followings are specific examples for each rule.
+
+[[anchor-fa]]
+=== Function application
+----
+For any arbitrary categories A and B: 
+
+Function application (forward) A/B B => A
+
+Function application (backward) B B\A => A
+----
+
+In the treebank, the nonterminal nodes of the syntactic tree are marked with categories, and the local tree is the unit of rule application. 
+
+In the following example, (backward) function application  is used three times (as will be described later, the sequence of symbols following `#` in each category represents supplementary information, and do not affect the applicability of the rules): 
+
+
+.Function application (backward)
+image::./images/FA_backward.png[754_bible_new]
+
+Forward function application is mainly used for modifier relationships. 
+
+.Function application (forward)
+image::./images/FA_forward.png[105_aozora_Joyce]
+
+
+[[anchor-fc]]
+=== Function composition
+----
+For any arbitrary categories A, B, C:
+
+Function composition (forward) A/B (B/C)/$ => (A/C)/$
+
+Function composition (backward) $\(C\B) B\A => $\(C\A)
+
+where X/$ represents any of X, X/Y, (X/Y)/Z, ...,
+and $\X represents any of  X, Y\X, Z\(Y\X), ...　.
+----
+
+In ABC treebank, backward function composition is extensively used to compose end-of-sentence expressions.
+This rule contributes to simplifying the end-of-sentence categories in Japanese, where complex predicate sequences tend to appear frequently at the end of sentences. 
+
+==== Backward function composition
+In the following example, backward function composition is used in every local tree.
+
+.Function composition (Backward)
+image::./images/FC_backward.png[99_wikipedia_Kamen_Rider]
+
+==== Forward function composition
+Forward function composition is necessary for cases involving directly combining type-raised terms in the analysis of certain phenomena such as right-node raising. However, ABC Treebank currently supplements empty predicates for the analysis of such cases (and therefore uses only function application). Therefore, forward function composition is not used at the moment.
+
+[[anchor-catfeat]]
+=== Notation of Categories and Features 
+In ABC Treebank, syntactic features are added to certain categories. Features start with a lowercase letter and are always written after the category symbol itself (written uppercase).
+Specific features and categories are as follows:
+
+* features indicating grammatical roles of predicates such as `PP` and `CP` 
+** `PPs` (subject), `PPs2` (secondary subject), `PPo1` (direct object), `PPo2` (indirect object), `CPt-sbj` (clausal subject (declarative)), `CPq-sbj` (clausal subject (interrogative))
+*** For `CP`, the grammatical role is specified only when the clause functions as the subject.
+* features indicating the types of clauses (based on the classification of the Keyaki treebank)
+** `Sa` (continuous clause (_ren'yoo_ form)), `Se` (gapless noun modifier clause), `Simp` (imperative clause), `Sm` (matrix clause), `Snml` (nounized clause), `Srel` (relative clause), `Ssmc` (small clause), `Ssub` (sub clause) *(check translation for sub later)*
+** `CPf` (post positional particle clause), `CPq` (interrogative clause) `CPt` (complement clause), `CPx` (exclamative clause)
+* features indicating quantification
+** `NPq`
+* features indicating the types of nouns
+** `Ns` (smaller nouns compose nouns)
+
+There are other secondary 'features' (or markings) that begin with `#`, reflecting the process of treebank conversion:
+
+* markings for indicating the distinction between head, complement and adjunct
+** `#role=a` (adjunct), `#role=c` (complement), `#role=h` (head),
+* markings for indicating the unary rules (described below) applied to obtain the categories in question
+** `#deriv=unary-case` (conversion of `NP` into `PP`), `#deriv=unary-IPREL` (noun modification by relative clause), `#deriv=unary-NP-type-raising` (conversion of `N` into `NP`) etc.
+
+* markings for indicating the dependencies between distant elements
+** `#fq=SBJ` (grammatical role of the host noun for floating quantifier), `#index=1`, etc.
+
+In the unary rules below, each rule specifies a particular category, and sometimes further specifies specific features.
+When no feature is specified, the rule can be applied as long as the categories match.
+
+=== Unary rules
+In addition to the binary rules explained above, there are also unary rules that convert one category into another. They are necessary to analyze Japanese sentences, and unlike the general rules above, the applicable categories are limited. Unary rules are broadly classified into the following types:
+
+. <<anchor-n, Noun projecting to term or predicate>>
+. <<anchor-rel, Relative clause projecting to nominal modifier>>
+. <<anchor-adv, Noun projecting to continuous clause (_ren’yoo_ form) or adverb>>
+. <<anchor-scr, Scrambling>> 
+. <<anchor-rest, Others>>
+//(5)pro drop[parser用の規則なので挙げない？]
+
+[[anchor-n]]
+==== Noun projecting to term or predicate
+When a noun `N` is used as an argument or a predicate, `NP` (noun phrase) is projected first, and then the appropriate category as an argument or a predicate is projected. Unary rules used in such cases will be described below.
+
+[[anchor-nnp]]
+===== Noun projecting to noun phrase
+
+In ABC treebank, `N` and `NP` are distinguished as atomic categories, and `N` always projects to `NP`.
+----
+N => NP
+----
+
+This distinction in the syntactic category is for the convenience of semantic calculation.
+`N` corresponds to type `<e,t>`
+while `NP` corresponds to type `e` or type `<<e, t>, t>`.
+(However, the distinction between quantifiers and non-quantificational noun phrases has not yet been fully reflected in the annotation.)
+
+[NOTE]
+====
+We encode the distinction between "nominals" and "noun phrases" with the
+category pairs `N` and `NP` rather than `NP` and `DP`,
+in accordance with other categorial grammar analyses/resources such as the Japanese CCG treebank.
+
+====
+
+.Noun projecting to noun phrase
+image::./images/unary_N_to_NP.png[45_aozora_Dazai1-1940]
+
+[[anchor-nppred]]
+===== Noun phrase projecting to predicate
+
+In ABC treebank, noun phrases followed by copulas are considered predicates themselves.
+Therefore, the following rules are required.
+----
+NP => PPs\S
+
+etc.
+----
+
+On the other hand, copulas are always assigned categories like `S\S`,
+and are combined with predicate noun phrases by function composition described above.
+
+.Noun phrase projecting to predicate
+image::./images/unary_NP.png[338_aozora_Dazai-2]
+
+[[anchor-nppp]]
+===== Noun phrase projecting to postpositional phrase
+
+In Japanese, noun phrases can sometimes be used as arguments without case-marking particles.
+Such phrases are also analyzed as having the same category as phrases with overt case-marking particles.
+Therefore, a noun phrase used as an argument without a case-marking particle will project to `PP`.
+The following rules are posited to deal with such cases.
+
+
+----
+NP => PPs
+NP => PPo1
+
+etc.
+----
+
+.Noun phrase projecting to postpositional phrase
+image::./images/unary_PP.png[122_aozora_Dazai-2]
+
+[[anchor-rel]]
+==== Relative clause projecting nominal modifier
+
+Relative clauses are assigned categories that end in Srel. Since
+Japanese has no explicit relative pronouns (unlike English), the
+following rules are used to convert relative clauses into categories
+(`N/N`) that modify nouns.
+
+----
+PPs\Srel => N/N
+
+PPo1\Srel => N/N
+
+Srel => N/N
+
+etc.
+----
+
+.Relativization (Subject)
+image::./images/unary_relativization.png[45_aozora_Dazai1-1940]
+
+.Relativization (Place)
+image::./images/unary_relative_adverb.png[15_aozora_Akutagawa-1922]
+
+[[anchor-adv]]
+==== Continuous clause (_ren’yoo_ form) and Noun projecting to an adverb
+
+Keyaki treebank, from which ABC treebank was obtained through conversion, does not distinguish between the continuous form (_ren’yoo_ form) and the terminal form of verbs in the syntactic category.
+Our treebank inherits this feature in assigning categories ending in `S` or `CP` to the continuous form as well as the terminal form.
+On the other hand, both treebanks give a specific category to continuous clauses: the continuous clause `IP-ADV` in Keyaki treebank corresponds to `Sa` in ABC treebank.
+Using this information, the following rules are introduced for cases in which the continuous form of a verb works as a continuous clause without a connecting particle such as _te_ and _de_.
+In other words, this is a conversion from a category ending in `Sa` to a category that modifies a category ending in `S` (`Sm`, `Sa`, etc.).
+----
+Sa => S/S
+
+PPs\Sa => <PPs\S>/<PPs\S>
+
+etc.
+----
+.Noun projecting to continuous clause (Ren’yoo form)
+image::./images/unary_adverbial_clause.png[122_aozora_Doyle-1905]
+
+In addition, noun phrases projecting to continuous clauses, such as _kesa_ "this mortning", also require conversion rules to categories that modify categories ending in `S`.
+
+----
+NP => S/S
+
+NP =>  <PPs\S>/<PPs\S>
+
+etc.
+----
+.Noun projecting to adverb
+image::./images/unary_adverbial_noun.png[431_textbook_particle]
+
+[[anchor-scr]]
+===== Scrambling
+ABC Treebank deals with scranbling with unary rules. For example,
+rather than assuming separate lexical entries (corresponding to
+different word orders) for predicates of the same phonetic form, it
+recognizes the SOV order as the basic order (listed in the lexicon)
+and derives all the other word orders (such as OSV, in the case of
+mono-transitive verbs) by rule application.
+
+----
+
+
+PPo1\<PPs\S> => PPs\<PPo1\S>
+
+etc.
+----
+.Scrambling
+image::./images/unary_scrambling.png[631_aozora_Miyazawa-1934]
+
+////
+* pro drop
+----
+PPs\S => S
+
+PPo1\<PPs\S> => PPs\S
+----
+例
+////
+
+
+[[anchor-rest]]
+==== Other unary rules
+
+
+[[anchor-qx]]
+==== Interrogative clause and exclamative clause
+Some phrases that are treated as interrogative clauses (`CP-QUE`) and exclamation clauses (`CP-EXL`) are
+dealt with by unary rules without lexicalizing the clause type information (interrogative/explamative) to specific words.
+
+----
+Ssub => CPq
+Ssub => CPx
+----
+
+This rule is used, for example, in interrogative sentences in which
+the question meaning is expressed by intonation alone, without the sentence-final question particle _ka_.
+
+.Interrogative clause
+image::./images/unary_QUE.png[165_textbook_purple_intermediate]
+
+Similarly, for exclamation clauses, ABC treebank does not currently
+associate the exclamative meaning to any specific word, and simply deals with
+exclamative clauses with unary rules.
+
+.Exclamative clause
+image::./images/unary_EXL.png[16_fiction_DICK]
+
+
+
+== Correspondence with categories in the Keyaki Treebank
+[options="header,footer"]
+|======
+| ABC Treebank | Keyaki
+| NP |  (NIL)
+| N | NP, NML, N, NPR
+| Ns | N that is modified by another N
+|======
+
+////
+| CPf | CP-FINAL
+| CPq | CP-QUE
+| CPt | CP-THT
+| CPx | CP-EXL
+| Sa | IP-ADV
+| Se | IP-EMB
+| Simp | IP-IMP
+| Sm | IP-MAT
+| Snml | IP-NML
+| Srel | IP-REL
+| Ssmc | IP-SMC
+| Ssub | IP-SUB
+////
+
+[[anchor-phenomena]]
+
+== Major phenomena
+=== Raising predicates and control predicates
+
+From a linguistic point of view, there are two types of predicates that take other predicates as arguments: rasing predicates and control predicates. Descriptively, the two differ in that raising predicates require the subject to be sensitive to the selectional restrictions of the embedded predicate only, whereas control predicates additionally impose their own selectional restrictions on the subject. In Japanese, many predicates used with other predicates, including the so-called `auxiliary' or `subsidiary' verbs, can be classified as rasing predicates.
+
+Specific examples include _hazimeru_ `start', _owaru_ `finish', and _tuzukeru_ `continue' that form compound verbs, and the auxiliary verbs _masu_ (polite form) and _ta_ (past tense). 
+On the other hand, _nasaru_ (honorific auxiliary verb) and _tai_ (desiderative) that follow the continuous form of verbs are classified as control predicates as they impose selectional restrictions on the subject.
+
+In the ABC treebank, considering the selectional restrictions that they imposes on the subject, control predicates are assigned the category `(PPs\S)\(PPs\S)`. By contrast, rasing predicates are assigned the category `S\S`.
+This makes it possible to derive appropriate meaning representations for control predicates taking into consideration their subject orientation. Also, it is possible to obtain appropriate meaning representations that do not refer to the subject for rasing predicates.
+For example, in the following example, the polite form auxiliary verb _kudasai_, which is a control predicate, has the variable `x` as the subject (which it shares with the verb _kai(te)_ `write') at the level of meaning representation (where _kudasai_ translates as the primitive _kudasaru_). (For details of the meaning representation, <<anchor-srs, see below>>).
+This makes it possible to describe the subject orientation of _kudasai_ (i.e. expression of respect for the subject).
+On the other hand, since the rasing predicates _masi_ and _ta_ only take the event as their semantic argument, they do not have any analogous subject orientation.
+
+.Control predicate _kudasai_ and rasing predicates _masi_ and _ta_ 
+image::./images/control_raising.png[692_textbook_purple_basic]
+
+
+=== The `inner relation' and `outer relation' for adnominal clauses
+
+Based on Teramura (1975-1978) <<Teramura>> which divides adnominal  clause into "inner relations" and "outer relations", Keyaki Treebank (Butler et al. 2018 <<Butleretal>>), which is the source treebank of the ABC Treebank, classifies the former with the tag `IP-REL` and the latter  with the tag `IP-EMB`.
+The distinction is based on the observation that --- simplifying matters somewhat --- with the "inner relation" it is possible to put the modified noun back into the modifier, whereas with the "outer relation" that is not possible (see Hiyama, Yoshimoto, Butler 2014 <<Hiyamaetal>> for more details).
+The ABC treebank inherits this distinction from Keyaki Treebank, and classifies the former as `Srel` and the latter as `Se`.
+In addition, the two types of adnominal clauses differ in the way of noun modification. 
+The adnominal clause with the "inner relation" is converted to the category  `N/N` through the unary rule for relative clause mentioned above, while in the adnominal clause with the "outer relation", the modified noun itself has a functor category `Se\N`, and the adnominal clause (`Se`) is its complement.
+This analysis captures the semantic relations between the adnominal clause and the `modified' head noun transparently in cases in which the latter is the so-called content noun and the former embodies the content (e.g. "利用者が減る懸念"), and in cases in which the head noun is a functional noun (e.g. "起きること").
+
+The following are some examples of <<anchor-srs, meaning representations>>.
+In the following noun phrase "集まった人", the relative clause "集まった" with the category `PPs\Srel` is converted to the noun-modifying category `N/N` by the unary rule for relative clause. Correspondingly, in the meaning representation, a verb phrase meaning is converted to a modifier meaning:
+
+.Inside Relationship
+image::./images/rel.png[108_textbook_kisonihongo]
+
+By contrast, in the follosing noun phrase "彼らが仲良くやっていけない予感", 
+the adnominal clause with the outer relation "彼らが仲良くやっていけない" (category `Se`) is an argument of "予感" (category `Se\N`). Correspondingly, in the meaning representation, the predicate `予感` encodes the functor-argument relationship by taking the proposition (corresponding to "彼らが仲良くやっていけない") as its semantic argument.
+
+.Outside relationship
+image::./images/emb.png[56_textbook_TANAKA]
+
+=== Quantifiers
+The ABC Treebank has a means of expressing the scope relationships of quantifiers.
+An expression such as _san'nin_ projects a `NPq`, which is a category with a feature indicating that it is a quantifier.
+In addition, quantifiers are annotated with indices such as `#index=1`.
+The scope of a quantifier is represented by adding an empty element with the same index, such as `\*LFQ*-1`, to the smallest clause that dominates the quantifier in question.
+
+.Scope expressions of quantifiers
+image::./images/quantifier_scope.png[77_aozora_Akutagawa-1922]
+
+However, since the scope of the quantifier in the current version of the corpus 
+is mechanically processed by default annotation 
+reflecting the linear order in the same clause (the leftmost quantifier has the widest scope), the annotation does not always reflect the appropriate scope relationship.
+Depending on the purpose of users, it may be necessary to change the order of `\*LFQ*-n`.
+
+==== Detailed classification of quantified expressions
+
+Keyaki Treebank applies two different annotations to phrases of the form `quantified expression ＋ "の" ＋ noun` in cases in which the nouns are restrictors of quantifiers (e.g. "三人の子供") and cases in which  the owner-property relationship obtains between the quantified expression and the noun (e.g. "三人の力").
+The ABC treebank reflects this difference in the presence/absence of the corresponding `\*LFQ*`, which is inserted in the former but not in the latter.
+
+=== Non-binary trees
+
+In the ABC treebank, sentences are displayed by binary trees in principle, but there are some exceptions.
+A typical example is a sentence with a coordinating conjunction that connects expressions other than clauses, such as "NP _to_ NP". The following is an example in which a conjunction of NPs forms a ternary tree. 
+
+.Ternary tree for coordination
+image::./images/conjunction.png[881_textbook_kisonihongo]
+
+In addition to the above, the constituents with the following labels in Keyaki Treebank are not binarized:
+
+
+* Fragment (FRAG)
+* Interjection phrase (INTJP)
+* List item (LST)
+* Parenthetical (PRN)
+* Multi-sentence (multi-sentence)
+
+[[anchor-srs]]
+== Meaning representation (ccg2lambda)
+The ABC Treebank, which uses categorial grammar as an underlying framework, makes it possible to give explicit analyses of the correspondence between syntactic structure and meaning representation.
+Using <<ccg2lambda>> as the semantic parser and a set of meaing templates as a dictionary, it is possible to automatically obtain meaning representations based on event semantics and their derivations from the trees in the treebank.
+There are three output formats for the meaning representation: first-order logic (FOL), discourse representation structure (DRS), and higher-order logic (HOL).
+In the following, we show the meaning representation for the sentence "窓が開けてある" 'The window is open' in these three formats (`13_textbook_djg_gram_terms`):
+
+
+.First-order logic(FOL)
+image::./images/FOL.png[13_textbook_djg_gram_terms]
+
+.Discourse representation structure(DRS)
+image::./images/DRS.png[13_textbook_djg_gram_terms]
+
+.Higher-order logic (HOL)
+image::./images/HOL.png[13_textbook_djg_gram_terms]
+
+In what follows, we describe some of the meaning composition rules in the FOL format.
+
+////
+In what follows, we describe the semantic framework and the meaning composition rules in the FOL format.
+[NOTE]
+====
+The following rules are tentative and are subject to change.
+====
+
+
+=== Type [pending]
+Types are defined as follows.
+
+----
+T ::= Entity | Event | Bool | T -> T
+----
+
+=== Variable [pending]
+We use the following variable letters for different types.
+[options="header"]
+|======
+| Variable | Type
+| x, y, z, x1, x2, ... | Entity (= E)
+| e, e1, e2, ...    |  Event (= Ev)
+| F, G, F1, F2, ...  |  E -> Bool
+| K, K1, K2, ...    |  Ev -> Bool
+| Q, Q1, Q2, ...    | (E -> Bool) -> Bool (= N*)
+| S, S1, S2, ...    |  (Ev -> Bool) -> Bool (= S*)
+.3+| V, V1, V2, ...    |  ((E -> Bool) -> Bool) -> (Ev -> Bool) -> Bool (= N* -> S*)
+| ((E -> Bool) -> Bool) -> ((E -> Bool) -> Bool) -> (Ev -> Bool) -> Bool (= N* -> N* -> S*)
+| ((E -> Bool) -> Bool) -> ((E -> Bool) -> Bool) -> ((E -> Bool) -> Bool) -> (Ev -> Bool) -> Bool (= N* -> N* -> N* -> S*)
+|======
+
+//| E          |  expression (= base) [終端ノードに現れる言語表現]
+
+=== Constant [pending]
+The following constants are used.
+
+|======
+| Constant | Type
+| arg_s | Ev -> E -> Bool
+| arg_o1 | Ev -> E -> Bool
+| arg_o2 | Ev -> E -> Bool
+| arg_tht | Ev -> Ev -> Bool
+| arg_que | E -> Bool -> Bool
+| cause | Ev -> Ev -> Bool
+| content | E -> Bool -> Bool
+| excl | Bool -> Bool
+| is_a | E -> E -> Bool
+| mod | Ev -> E -> Bool
+| wh | Bool -> Bool
+|======
+
+=== Correspondence between categories and types [pending]
+The category-type correspondence is given as follows, using the function `Type` from the set of categories to the set of types.
+
+|======
+| Type(S) = (Ev -> Bool) -> Bool
+| Type(CP[t]) = (Ev -> Bool) -> Bool
+| Type(CP[q]) = (Ev -> Bool) -> Bool
+| Type(N) = (E -> Bool) -> Bool
+| Type(NP) = (E -> Bool) -> Bool
+| Type(PP) = (E -> Bool) -> Bool
+| Type(NUM) = E
+| Type(X\Y) = Type (Y/X) = Type(X) -> Type(Y)
+|======
+
+As can be seen from this correspondence, the category (`PP`) used as an argument always has a type as type-raised generalized quantifiers.
+Also, the clause level categoryies (`S`, `CP`) have the type `(Ev -> Bool) -> Bool`, and require an argument of the type `Ev -> Bool` as a continuation. As a result, when the end-of-sentence expressions of the categories  `S\S`, `(PPs\S)\(PPs\S)`, such as auxiliary verbs stack after the main predicate, they can modify the event corresponding to the predicate itself.
+////
+
+=== Semantic Composition Rules
+Corresponding to the rules listed above, the following semantic composition rules are used.
+The left side of the colon (`:`) represents the category and the right side represents the lambda term.
+
+* Function Application
+----
+     A/B : f   B : a
+(fa)--------------------
+          A: fa
+
+     B : a   B\A : f
+(ba)--------------------
+          A: fa
+----
+
+* Function Composition
+----
+     A/B : f   (B/C)/$ : λx_1...λx_n.gx_1...x_n
+(fc)--------------------------------------------
+    (A/C)/$: λx_1...λx_n.f(gx_1...x_n)
+
+    $\(C\B) : λx_1...λx_n.gx_1...x_n   B\A : f
+(bc)--------------------------------------------
+    $\(C\A) : λx_1...λx_n.f(gx_1...x_n)
+----
+
+==== Unary Rules
+===== Rules that return results equivalent to the application of the identity function
+* Noun projecting to NP
+----
+N : f
+-------
+NP : f
+----
+
+* NP projecting to PP
+----
+NP : f
+-------
+PP : f
+----
+
+===== Rules for changing the order of arguments
+* Scrambling
+----
+PPo1\(PPs\S) : λQ1.λQ2.λK.V(Q1, Q2, K)
+---------------------------------------
+PPs\(PPo1\S) : λQ1.λQ2.λK.V(Q2, Q1, K)
+
+etc. 
+----
+
+////
+===== Rules for Type-shifting
+* NP projecting to pridicate
+----
+NP : D
+-----------------------------------------------------------------
+PPs\S : λQ.λK.Q(λx.exists e.(D(λy. arg_s(y, e) & x = y) & K(e)))
+
+etc.
+----
+
+* Noun modification of relative clause
+----
+PPs\Srel : V
+------------------------------------------------
+N/N : λQ.λF.Q(λx.(V(λG.G(x), λe.True) & F(x)))
+
+Srel : S
+----------------------------------------
+N/N : λQ.λF.Q(λx.(S(λe.(arg_s(e,x) & F(x)))))
+----
+
+* _Ren'yoo_ clause
+
+※semantic templateにエントリーなし、underspecifyされたclause linkageを表す述語linkを導入。
+----
+Sa : S1
+---------------------------------------------------
+S/S : λS2.λK.S2(λe2.S1(λe1.(link(e2,e1) & K(e1))))
+----
+
+* Noun projecting to adverb
+----
+NP : Q
+------------------------------------------
+S/S : λS.λK.Q(λx.S(λe.(mod(e,x) & K(e))))
+
+NP : Q1
+--------------------------------------------------------------
+(PPs\S)/(PPs\S) : λV.λQ2.λK.V(Q2,\e.Q1(\x.(mod(e,x) & K(e))))
+----
+
+* Projecting to Interrogative clause and exclamative clause
+----
+Ssub : S
+------------------
+CPq : wh(S)
+
+
+Ssub : S
+------------------
+CPx : excl(S)
+////
+
+
+
+== Bibliography
+
+[bibliography]
+- [[Butleretal]]  Alastair Butler, Kei Yoshimoto, Shota Hiyama, Stephen Wright Horn, Iku Nagasaki, and Ai Kubota. 2018. The Keyaki Treebank Parsed Corpus, Version 1.1 (http://www.compling.jp/keyaki/ accessed 2021/03/31).
+- [[Teramura]] 寺村秀夫. 1975-1978. 「連体修飾のシンタクスと意味－その1〜その4－」『日本語・日本文化』4号〜7号. 
+- [[Hiyamaetal]] 檜山祥太, 吉本啓, Alastair Butler. 2014. 「連体修飾節における曖昧性とその解決策の提案」 『言語処理学会第20回年次大会発表論文集』 674--677.
+- [[ccg2lambda]] Pascual Martı́nez-Gómez, Koji Mineshima, Yusuke Miyao, and Daisuke Bekki. 2016. ccg2lambda: A compositional semantics system. Proceedings of ACL-2016 System Demonstrations, 85–90.
