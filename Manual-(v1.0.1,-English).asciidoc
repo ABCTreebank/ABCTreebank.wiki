@@ -1,5 +1,9 @@
+= ABC Treebank Manual
 :sectnums:
 :toc:
+:toc-placement!:
+
+toc::[]
 
 == Targeted versions
 * link:https://github.com/ABCTreebank/ABCTreebank/releases/tag/v1.0.1[1.0.1]
