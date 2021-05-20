@@ -454,7 +454,7 @@ This analysis captures the semantic relations between the adnominal clause and t
 The following are some examples of <<anchor-srs, meaning representations>>.
 In the following noun phrase "集まった人", the relative clause "集まった" with the category `PPs\Srel` is converted to the noun-modifying category `N/N` by the unary rule for relative clause. Correspondingly, in the meaning representation, a verb phrase meaning is converted to a modifier meaning:
 
-.Inside Relationship
+.Inner Relationship
 image::./images/rel.png[108_textbook_kisonihongo]
 
 By contrast, in the follosing noun phrase "彼らが仲良くやっていけない予感", 
